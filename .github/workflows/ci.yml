@@ -1,0 +1,36 @@
+name: Monorepo CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run Change-Based CI on PRs
+        if: github.event_name == 'pull_request'
+        run: pnpm run ci:change
+
+      - name: Run Full Baseline CI on main
+        if: github.event_name == 'push'
+        run: pnpm run ci:baseline

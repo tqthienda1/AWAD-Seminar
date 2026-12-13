@@ -1,0 +1,6 @@
+{
+  "bulkThreshold": 5,
+  "bulkDiscountRate": 0.1,
+  "vipDiscountRate": 0.15,
+  "maxDiscountRate": 0.25
+}

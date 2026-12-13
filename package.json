@@ -1,0 +1,20 @@
+{
+  "name": "awad-seminar-monorepo",
+  "private": true,
+  "packageManager": "pnpm@10.29.2",
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "ci:baseline": "turbo run build lint test --cache=local:",
+    "ci:change": "turbo run build lint test --affected",
+    "ci:warm": "turbo run build lint test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.15.0",
+    "eslint": "^9.39.0",
+    "turbo": "^2.9.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.32.0",
+    "vitest": "^3.1.0"
+  }
+}
