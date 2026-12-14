@@ -1,6 +1,6 @@
 # Seminar E5 · Sources and technical checks
 
-**Accessed 2026-12-14** for every external source below. Repository snapshot `6d23b55` ([experiment specification](experiment-spec.md)). Use the Node.js version from the actual measurement log. The local verification used a different patch from the one in the specification.
+**Accessed 2026-12-14** for every external source below. Repository snapshot `6d23b55` ([experiment specification](experiment-spec.md)). The specification targets Node.js `22.13.1`. Local verification used `22.22.2`, which differs in both minor and patch numbers. Report the exact runtime from each measurement log.
 
 ## Versions and release dates
 
@@ -98,4 +98,4 @@ The [workflow](../.github/workflows/ci.yml) runs change-based CI on pull request
 | --- | --- | --- |
 | `actions/checkout@v4` | [v4.4.0](https://github.com/actions/checkout/releases/tag/v4.4.0) · 2026-07-20 | [`fetch-depth: 0`](https://github.com/actions/checkout/blob/11d5960a326750d5838078e36cf38b85af677262/README.md) fetches full history for the Git comparison. |
 | `pnpm/action-setup@v4` | [v4.3.0](https://github.com/pnpm/action-setup/releases/tag/v4.3.0) · 2026-03-11 | [Omitting `version`](https://github.com/pnpm/action-setup/blob/b906affcce14559ad1aafd4ab0e942779e9f58b1/README.md) selects the root `packageManager` version. |
-| `actions/setup-node@v4` | [v4.4.0](https://github.com/actions/setup-node/releases/tag/v4.4.0) · 2025-04-14 | [`node-version: 22` and `cache: pnpm`](https://github.com/actions/setup-node/blob/49933ea5288caeca8642d1e84afbd3f7d6820020/README.md) allow any matching Node 22 patch and cache pnpm package data. Turbo task artifacts require separate storage. |
+| `actions/setup-node@v4` | [v4.4.0](https://github.com/actions/setup-node/releases/tag/v4.4.0) · 2025-04-14 | [`node-version: 22`](https://github.com/actions/setup-node/blob/49933ea5288caeca8642d1e84afbd3f7d6820020/README.md) selects the [`22.x.x` range](https://github.com/npm/node-semver#x-ranges-12x-1x-12-), leaving both minor and patch versions open. `cache: pnpm` caches pnpm package data. Turbo task artifacts require separate storage. |
