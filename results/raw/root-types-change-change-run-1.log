@@ -1,0 +1,180 @@
+timestamp: 2026-12-16T16:05:36.725Z
+scenarioId: root-types-change
+config: change
+run: 1
+command: pnpm exec turbo run build lint test --affected --cache=local:rw
+gitBase: c5760640636fdbde6b67524f81d153adf0c74332
+gitHead: 8344f1bb03773809adf525ff8c0253d04ec01f03
+cacheState: warm-base-main
+durationSeconds: 11.893
+exitCode: 0
+tasksSuccessful: 19
+tasksCached: 1
+tasksTotal: 19
+=== STDOUT ===
+
+   • Packages in scope: @monorepo/admin, @monorepo/api, @monorepo/types, @monorepo/ui, @monorepo/utils, @monorepo/web
+   • Running build, lint, test in 6 packages
+   • Remote caching disabled
+
+@monorepo/types:lint: cache miss, executing 2b026b25f26c4a3d
+@monorepo/types:test: cache miss, executing fcc42661cb18e961
+@monorepo/types:build: cache miss, executing fef2cbc0b13a998d
+@monorepo/config:build: cache hit, replaying logs 5c842df171a83c8a
+@monorepo/config:build: 
+@monorepo/config:build: > @monorepo/config@1.0.0 build C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\packages\config
+@monorepo/config:build: > tsc -p tsconfig.json
+@monorepo/config:build: 
+@monorepo/types:lint: 
+@monorepo/types:lint: > @monorepo/types@1.0.0 lint C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\packages\types
+@monorepo/types:lint: > eslint src tests
+@monorepo/types:lint: 
+@monorepo/types:test: 
+@monorepo/types:test: > @monorepo/types@1.0.0 test C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\packages\types
+@monorepo/types:test: > vitest run
+@monorepo/types:test: 
+@monorepo/types:build: 
+@monorepo/types:build: > @monorepo/types@1.0.0 build C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\packages\types
+@monorepo/types:build: > tsc -p tsconfig.json
+@monorepo/types:build: 
+@monorepo/types:test: 
+@monorepo/types:test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/Admin/AppData/Local/Temp/awad-seeded-bugs-ZriYux/packages/types[39m
+@monorepo/types:test: 
+@monorepo/types:test:  [32m✓[39m tests/types.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@monorepo/utils:build: cache miss, executing a35fd4632510dc05
+@monorepo/utils:test: cache miss, executing 828db28e462b33c7
+@monorepo/utils:lint: cache miss, executing 77cbf018cf767ffb
+@monorepo/types:test: 
+@monorepo/types:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@monorepo/types:test: [2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+@monorepo/types:test: [2m   Start at [22m 23:05:26
+@monorepo/types:test: [2m   Duration [22m 838ms[2m (transform 133ms, setup 0ms, collect 134ms, tests 3ms, environment 0ms, prepare 325ms)[22m
+@monorepo/types:test: 
+@monorepo/utils:build: 
+@monorepo/utils:build: > @monorepo/utils@1.0.0 build C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\packages\utils
+@monorepo/utils:build: > tsc -p tsconfig.json
+@monorepo/utils:build: 
+@monorepo/utils:test: 
+@monorepo/utils:test: > @monorepo/utils@1.0.0 test C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\packages\utils
+@monorepo/utils:test: > vitest run
+@monorepo/utils:test: 
+@monorepo/utils:lint: 
+@monorepo/utils:lint: > @monorepo/utils@1.0.0 lint C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\packages\utils
+@monorepo/utils:lint: > eslint src tests
+@monorepo/utils:lint: 
+@monorepo/utils:test: 
+@monorepo/utils:test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/Admin/AppData/Local/Temp/awad-seeded-bugs-ZriYux/packages/utils[39m
+@monorepo/utils:test: 
+@monorepo/api:test: cache miss, executing d82827bc0fc55352
+@monorepo/ui:test: cache miss, executing 6294d7cfe5eaa14e
+@monorepo/api:lint: cache miss, executing 4db601f3c4351867
+@monorepo/ui:lint: cache miss, executing d4ec6cc5046f9a66
+@monorepo/api:build: cache miss, executing 4af2155d09dd1534
+@monorepo/ui:build: cache miss, executing f4ebc27d6add41b3
+@monorepo/utils:test:  [32m✓[39m tests/utils.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+@monorepo/utils:test: 
+@monorepo/utils:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@monorepo/utils:test: [2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+@monorepo/utils:test: [2m   Start at [22m 23:05:28
+@monorepo/utils:test: [2m   Duration [22m 903ms[2m (transform 107ms, setup 0ms, collect 139ms, tests 35ms, environment 0ms, prepare 314ms)[22m
+@monorepo/utils:test: 
+@monorepo/api:test: 
+@monorepo/api:test: > @monorepo/api@1.0.0 test C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\apps\api
+@monorepo/api:test: > vitest run
+@monorepo/api:test: 
+@monorepo/ui:test: 
+@monorepo/ui:test: > @monorepo/ui@1.0.0 test C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\packages\ui
+@monorepo/ui:test: > vitest run
+@monorepo/ui:test: 
+@monorepo/api:lint: 
+@monorepo/api:lint: > @monorepo/api@1.0.0 lint C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\apps\api
+@monorepo/api:lint: > eslint src tests
+@monorepo/api:lint: 
+@monorepo/ui:lint: 
+@monorepo/ui:lint: > @monorepo/ui@1.0.0 lint C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\packages\ui
+@monorepo/ui:lint: > eslint src tests
+@monorepo/ui:lint: 
+@monorepo/api:build: 
+@monorepo/api:build: > @monorepo/api@1.0.0 build C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\apps\api
+@monorepo/api:build: > tsc -p tsconfig.json
+@monorepo/api:build: 
+@monorepo/ui:build: 
+@monorepo/ui:build: > @monorepo/ui@1.0.0 build C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\packages\ui
+@monorepo/ui:build: > tsc -p tsconfig.json
+@monorepo/ui:build: 
+@monorepo/ui:test: 
+@monorepo/ui:test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/Admin/AppData/Local/Temp/awad-seeded-bugs-ZriYux/packages/ui[39m
+@monorepo/ui:test: 
+@monorepo/api:test: 
+@monorepo/api:test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/Admin/AppData/Local/Temp/awad-seeded-bugs-ZriYux/apps/api[39m
+@monorepo/api:test: 
+@monorepo/api:test:  [32m✓[39m tests/api.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@monorepo/api:test: 
+@monorepo/api:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@monorepo/api:test: [2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+@monorepo/api:test: [2m   Start at [22m 23:05:31
+@monorepo/api:test: [2m   Duration [22m 1.54s[2m (transform 267ms, setup 0ms, collect 238ms, tests 9ms, environment 0ms, prepare 541ms)[22m
+@monorepo/api:test: 
+@monorepo/ui:test:  [32m✓[39m tests/ui.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+@monorepo/admin:test: cache miss, executing 0a0fecae04edf561
+@monorepo/admin:build: cache miss, executing 9a0815a598076964
+@monorepo/admin:lint: cache miss, executing cbd0b67b05bf0873
+@monorepo/web:test: cache miss, executing aa631744e0ed9ea6
+@monorepo/web:lint: cache miss, executing a148cb3e5dd2e084
+@monorepo/web:build: cache miss, executing 163f1a9b1fa978e0
+@monorepo/ui:test: 
+@monorepo/ui:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@monorepo/ui:test: [2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+@monorepo/ui:test: [2m   Start at [22m 23:05:31
+@monorepo/ui:test: [2m   Duration [22m 1.62s[2m (transform 137ms, setup 0ms, collect 229ms, tests 35ms, environment 0ms, prepare 720ms)[22m
+@monorepo/ui:test: 
+@monorepo/admin:test: 
+@monorepo/admin:test: > @monorepo/admin@1.0.0 test C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\apps\admin
+@monorepo/admin:test: > vitest run
+@monorepo/admin:test: 
+@monorepo/admin:build: 
+@monorepo/admin:build: > @monorepo/admin@1.0.0 build C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\apps\admin
+@monorepo/admin:build: > tsc -p tsconfig.json
+@monorepo/admin:build: 
+@monorepo/admin:lint: 
+@monorepo/admin:lint: > @monorepo/admin@1.0.0 lint C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\apps\admin
+@monorepo/admin:lint: > eslint src tests
+@monorepo/admin:lint: 
+@monorepo/web:test: 
+@monorepo/web:test: > @monorepo/web@1.0.0 test C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\apps\web
+@monorepo/web:test: > vitest run
+@monorepo/web:test: 
+@monorepo/web:lint: 
+@monorepo/web:lint: > @monorepo/web@1.0.0 lint C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\apps\web
+@monorepo/web:lint: > eslint src tests
+@monorepo/web:lint: 
+@monorepo/web:build: 
+@monorepo/web:build: > @monorepo/web@1.0.0 build C:\Users\Admin\AppData\Local\Temp\awad-seeded-bugs-ZriYux\apps\web
+@monorepo/web:build: > tsc -p tsconfig.json
+@monorepo/web:build: 
+@monorepo/admin:test: 
+@monorepo/admin:test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/Admin/AppData/Local/Temp/awad-seeded-bugs-ZriYux/apps/admin[39m
+@monorepo/admin:test: 
+@monorepo/web:test: 
+@monorepo/web:test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/Admin/AppData/Local/Temp/awad-seeded-bugs-ZriYux/apps/web[39m
+@monorepo/web:test: 
+@monorepo/admin:test:  [32m✓[39m tests/admin.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+@monorepo/admin:test: 
+@monorepo/admin:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@monorepo/admin:test: [2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+@monorepo/admin:test: [2m   Start at [22m 23:05:34
+@monorepo/admin:test: [2m   Duration [22m 1.62s[2m (transform 395ms, setup 0ms, collect 491ms, tests 25ms, environment 0ms, prepare 560ms)[22m
+@monorepo/admin:test: 
+@monorepo/web:test:  [32m✓[39m tests/web.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@monorepo/web:test: 
+@monorepo/web:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@monorepo/web:test: [2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+@monorepo/web:test: [2m   Start at [22m 23:05:34
+@monorepo/web:test: [2m   Duration [22m 1.43s[2m (transform 118ms, setup 0ms, collect 205ms, tests 22ms, environment 0ms, prepare 292ms)[22m
+@monorepo/web:test: 
+
+ Tasks:    19 successful, 19 total
+Cached:    1 cached, 19 total
+  Time:    11.268s
+=== STDERR ===
+

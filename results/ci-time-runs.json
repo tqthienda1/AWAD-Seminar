@@ -1,0 +1,406 @@
+{
+  "generatedAt": "2026-12-16T16:08:37.411Z",
+  "machine": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i5-13500H",
+    "cpuCores": 16,
+    "nodeVersion": "v22.13.1",
+    "pnpmVersion": "10.29.2",
+    "turboVersion": "2.11.14",
+    "gitCommit": "3a1c360be469274f1f4615be66c6fd4a76c47909"
+  },
+  "protocol": {
+    "baselineCommand": "pnpm exec turbo run build lint test --cache=local:",
+    "baselineCacheState": "cold-clean (pnpm run clean before every run)",
+    "changeCommand": "pnpm exec turbo run build lint test --affected --cache=local:rw",
+    "changeCacheState": "warm-base-main (clean -> warm cache on main -> unique PR edit -> timed affected run)"
+  },
+  "scenarios": [
+    {
+      "scenarioId": "leaf-web-change",
+      "description": "Single-line edit in apps/web/src/index.ts (leaf app, 1/7 packages affected)",
+      "targetFile": "apps/web/src/index.ts",
+      "runs": 5,
+      "baselineSeconds": [
+        61.162,
+        52.114,
+        48.058,
+        46.895,
+        17.781
+      ],
+      "changeSeconds": [
+        11.585,
+        10.654,
+        10.066,
+        5.133,
+        3.436
+      ],
+      "baselineMedianSeconds": 48.058,
+      "baselineSpreadSeconds": [
+        17.781,
+        61.162
+      ],
+      "baselineIqrSeconds": 24.3,
+      "changeMedianSeconds": 10.066,
+      "changeSpreadSeconds": [
+        3.436,
+        11.585
+      ],
+      "changeIqrSeconds": 6.836,
+      "savedSeconds": 37.992,
+      "speedupPercent": 79.054,
+      "baselineRuns": [
+        {
+          "run": 1,
+          "durationSeconds": 61.162,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/leaf-web-change-baseline-run-1.log"
+        },
+        {
+          "run": 2,
+          "durationSeconds": 52.114,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/leaf-web-change-baseline-run-2.log"
+        },
+        {
+          "run": 3,
+          "durationSeconds": 48.058,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/leaf-web-change-baseline-run-3.log"
+        },
+        {
+          "run": 4,
+          "durationSeconds": 46.895,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/leaf-web-change-baseline-run-4.log"
+        },
+        {
+          "run": 5,
+          "durationSeconds": 17.781,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/leaf-web-change-baseline-run-5.log"
+        }
+      ],
+      "changeRuns": [
+        {
+          "run": 1,
+          "durationSeconds": 11.585,
+          "exitCode": 0,
+          "tasksSuccessful": 7,
+          "tasksTotal": 7,
+          "tasksCached": 4,
+          "logFile": "results/raw/leaf-web-change-change-run-1.log"
+        },
+        {
+          "run": 2,
+          "durationSeconds": 10.654,
+          "exitCode": 0,
+          "tasksSuccessful": 7,
+          "tasksTotal": 7,
+          "tasksCached": 4,
+          "logFile": "results/raw/leaf-web-change-change-run-2.log"
+        },
+        {
+          "run": 3,
+          "durationSeconds": 10.066,
+          "exitCode": 0,
+          "tasksSuccessful": 7,
+          "tasksTotal": 7,
+          "tasksCached": 4,
+          "logFile": "results/raw/leaf-web-change-change-run-3.log"
+        },
+        {
+          "run": 4,
+          "durationSeconds": 5.133,
+          "exitCode": 0,
+          "tasksSuccessful": 7,
+          "tasksTotal": 7,
+          "tasksCached": 4,
+          "logFile": "results/raw/leaf-web-change-change-run-4.log"
+        },
+        {
+          "run": 5,
+          "durationSeconds": 3.436,
+          "exitCode": 0,
+          "tasksSuccessful": 7,
+          "tasksTotal": 7,
+          "tasksCached": 4,
+          "logFile": "results/raw/leaf-web-change-change-run-5.log"
+        }
+      ]
+    },
+    {
+      "scenarioId": "mid-ui-change",
+      "description": "Single-line edit in packages/ui/src/index.ts (mid-layer package, 3/7 packages affected)",
+      "targetFile": "packages/ui/src/index.ts",
+      "runs": 5,
+      "baselineSeconds": [
+        14.14,
+        14.005,
+        13.375,
+        14.191,
+        13.629
+      ],
+      "changeSeconds": [
+        7.495,
+        7.042,
+        14.04,
+        6.806,
+        6.984
+      ],
+      "baselineMedianSeconds": 14.005,
+      "baselineSpreadSeconds": [
+        13.375,
+        14.191
+      ],
+      "baselineIqrSeconds": 0.664,
+      "changeMedianSeconds": 7.042,
+      "changeSpreadSeconds": [
+        6.806,
+        14.04
+      ],
+      "changeIqrSeconds": 3.873,
+      "savedSeconds": 6.963,
+      "speedupPercent": 49.718,
+      "baselineRuns": [
+        {
+          "run": 1,
+          "durationSeconds": 14.14,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/mid-ui-change-baseline-run-1.log"
+        },
+        {
+          "run": 2,
+          "durationSeconds": 14.005,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/mid-ui-change-baseline-run-2.log"
+        },
+        {
+          "run": 3,
+          "durationSeconds": 13.375,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/mid-ui-change-baseline-run-3.log"
+        },
+        {
+          "run": 4,
+          "durationSeconds": 14.191,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/mid-ui-change-baseline-run-4.log"
+        },
+        {
+          "run": 5,
+          "durationSeconds": 13.629,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/mid-ui-change-baseline-run-5.log"
+        }
+      ],
+      "changeRuns": [
+        {
+          "run": 1,
+          "durationSeconds": 7.495,
+          "exitCode": 0,
+          "tasksSuccessful": 12,
+          "tasksTotal": 12,
+          "tasksCached": 3,
+          "logFile": "results/raw/mid-ui-change-change-run-1.log"
+        },
+        {
+          "run": 2,
+          "durationSeconds": 7.042,
+          "exitCode": 0,
+          "tasksSuccessful": 12,
+          "tasksTotal": 12,
+          "tasksCached": 3,
+          "logFile": "results/raw/mid-ui-change-change-run-2.log"
+        },
+        {
+          "run": 3,
+          "durationSeconds": 14.04,
+          "exitCode": 0,
+          "tasksSuccessful": 12,
+          "tasksTotal": 12,
+          "tasksCached": 3,
+          "logFile": "results/raw/mid-ui-change-change-run-3.log"
+        },
+        {
+          "run": 4,
+          "durationSeconds": 6.806,
+          "exitCode": 0,
+          "tasksSuccessful": 12,
+          "tasksTotal": 12,
+          "tasksCached": 3,
+          "logFile": "results/raw/mid-ui-change-change-run-4.log"
+        },
+        {
+          "run": 5,
+          "durationSeconds": 6.984,
+          "exitCode": 0,
+          "tasksSuccessful": 12,
+          "tasksTotal": 12,
+          "tasksCached": 3,
+          "logFile": "results/raw/mid-ui-change-change-run-5.log"
+        }
+      ]
+    },
+    {
+      "scenarioId": "root-types-change",
+      "description": "Single-line edit in packages/types/src/index.ts (root package, 6/7 packages affected)",
+      "targetFile": "packages/types/src/index.ts",
+      "runs": 5,
+      "baselineSeconds": [
+        13.296,
+        13.552,
+        17.57,
+        14.222,
+        13.888
+      ],
+      "changeSeconds": [
+        11.893,
+        12.549,
+        12.713,
+        12.333,
+        12.129
+      ],
+      "baselineMedianSeconds": 13.888,
+      "baselineSpreadSeconds": [
+        13.296,
+        17.57
+      ],
+      "baselineIqrSeconds": 2.472,
+      "changeMedianSeconds": 12.333,
+      "changeSpreadSeconds": [
+        11.893,
+        12.713
+      ],
+      "changeIqrSeconds": 0.62,
+      "savedSeconds": 1.555,
+      "speedupPercent": 11.197,
+      "baselineRuns": [
+        {
+          "run": 1,
+          "durationSeconds": 13.296,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/root-types-change-baseline-run-1.log"
+        },
+        {
+          "run": 2,
+          "durationSeconds": 13.552,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/root-types-change-baseline-run-2.log"
+        },
+        {
+          "run": 3,
+          "durationSeconds": 17.57,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/root-types-change-baseline-run-3.log"
+        },
+        {
+          "run": 4,
+          "durationSeconds": 14.222,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/root-types-change-baseline-run-4.log"
+        },
+        {
+          "run": 5,
+          "durationSeconds": 13.888,
+          "exitCode": 0,
+          "tasksSuccessful": 21,
+          "tasksTotal": 21,
+          "tasksCached": 0,
+          "logFile": "results/raw/root-types-change-baseline-run-5.log"
+        }
+      ],
+      "changeRuns": [
+        {
+          "run": 1,
+          "durationSeconds": 11.893,
+          "exitCode": 0,
+          "tasksSuccessful": 19,
+          "tasksTotal": 19,
+          "tasksCached": 1,
+          "logFile": "results/raw/root-types-change-change-run-1.log"
+        },
+        {
+          "run": 2,
+          "durationSeconds": 12.549,
+          "exitCode": 0,
+          "tasksSuccessful": 19,
+          "tasksTotal": 19,
+          "tasksCached": 1,
+          "logFile": "results/raw/root-types-change-change-run-2.log"
+        },
+        {
+          "run": 3,
+          "durationSeconds": 12.713,
+          "exitCode": 0,
+          "tasksSuccessful": 19,
+          "tasksTotal": 19,
+          "tasksCached": 1,
+          "logFile": "results/raw/root-types-change-change-run-3.log"
+        },
+        {
+          "run": 4,
+          "durationSeconds": 12.333,
+          "exitCode": 0,
+          "tasksSuccessful": 19,
+          "tasksTotal": 19,
+          "tasksCached": 1,
+          "logFile": "results/raw/root-types-change-change-run-4.log"
+        },
+        {
+          "run": 5,
+          "durationSeconds": 12.129,
+          "exitCode": 0,
+          "tasksSuccessful": 19,
+          "tasksTotal": 19,
+          "tasksCached": 1,
+          "logFile": "results/raw/root-types-change-change-run-5.log"
+        }
+      ]
+    }
+  ]
+}

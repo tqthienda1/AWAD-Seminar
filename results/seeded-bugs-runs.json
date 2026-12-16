@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-16T16:11:38.818Z",
+  "scenarios": [
+    {
+      "bugId": "env-tax-rate-stale-cache",
+      "description": "APP_TAX_RATE changed without turbo.json globalEnv",
+      "baselineCaught": true,
+      "changeCaught": false,
+      "slippedThrough": true,
+      "reason": "Cache hit reused stale test output because APP_TAX_RATE was not in globalEnv"
+    },
+    {
+      "bugId": "implicit-root-json-config",
+      "description": "shared/discount-rules.json mutated without turbo.json globalDependencies",
+      "baselineCaught": true,
+      "changeCaught": false,
+      "slippedThrough": true,
+      "reason": "turbo --affected executed 0 packages because shared/discount-rules.json lies outside workspace packages and globalDependencies"
+    },
+    {
+      "bugId": "undeclared-cross-package-dep",
+      "description": "Implicit runtime contract from @monorepo/admin to @monorepo/api omitted from apps/admin/package.json",
+      "baselineCaught": true,
+      "changeCaught": false,
+      "slippedThrough": true,
+      "reason": "turbo --affected tested only @monorepo/api and skipped @monorepo/admin because @monorepo/api was missing from apps/admin/package.json dependencies"
+    },
+    {
+      "bugId": "control-leaf-web-regression",
+      "description": "Control (Leaf 1/7 packages): Checkout heading regression in apps/web/src/index.ts",
+      "baselineCaught": true,
+      "changeCaught": true,
+      "slippedThrough": false,
+      "reason": "Declared leaf package diff in apps/web invalidated cache and failed @monorepo/web#test under --affected (1/7 packages)"
+    },
+    {
+      "bugId": "control-mid-ui-regression",
+      "description": "Control (Mid-layer 3/7 packages): HTML escaping regression in packages/ui/src/index.ts",
+      "baselineCaught": true,
+      "changeCaught": true,
+      "slippedThrough": false,
+      "reason": "Declared workspace DAG propagated packages/ui change across 3/7 affected packages (ui, web, admin) and failed tests"
+    },
+    {
+      "bugId": "control-root-types-regression",
+      "description": "Control (Root 6/7 packages): VIP tier validation regression in packages/types/src/index.ts",
+      "baselineCaught": true,
+      "changeCaught": true,
+      "slippedThrough": false,
+      "reason": "Declared workspace DAG propagated packages/types change across 6/7 affected packages and failed @monorepo/types#test"
+    }
+  ]
+}
