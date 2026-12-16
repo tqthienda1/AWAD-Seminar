@@ -1,80 +1,75 @@
 https://github.com/tqthienda1/AWAD-Seminar
 
-# Build caching and change-based CI in a TypeScript monorepo
+# Build caching and change-based CI in a monorepo
 
-**Wave 1 draft · 14 December 2026** · The fixture and task plans have been checked. Timing and defect-detection results are pending.
-
-## 1. The Question
+## 1. The question
 
 How does switching from full, uncached CI to cached, affected-only CI change median wall-clock time in seconds, and how many seeded bugs caught by full CI escape detection?
 
-## 2. Setup and What Was Held Fixed
+**The web edit saved 37.992 seconds (79.1%) at the median.** Savings fell to 1.555 seconds (11.2%) for a change to shared types. The faster policy missed three of six seeded defects, each involving an input or dependency the build system could not track.
 
-The [fixture](docs/experiment-spec.md) has three apps (web, admin, API) and four shared packages (config, types, utils, UI). Each package builds with TypeScript, runs ESLint and tests with Vitest. The full graph contains 21 tasks. All three task types depend on upstream builds through [`^build`](turbo.json).
+## 2. Setup and what we held fixed
 
-The workload includes [catalog and checkout tests](apps/web/tests/web.test.ts) and [order calculations](packages/utils/tests/utils.test.ts) with fixed inputs. The planned edits cover a leaf app (web), a shared library (UI) and a widely used dependency (types).
+The [TypeScript fixture](docs/experiment-spec.md) contains three apps (web, admin and API) and four shared packages (config, types, utils and UI). Each package builds, lints and runs tests, giving 21 tasks. We kept the [task graph](turbo.json), lockfile, test data, default concurrency and host fixed across timing runs.
 
-The [manifest](package.json) selects pnpm 10.29.2. The [lockfile](pnpm-lock.yaml) resolves Turbo 2.11.14, TypeScript 5.9.3, ESLint 9.39.5 and Vitest 3.2.7. The specification targets Node.js 22.13.1. The [workflow](.github/workflows/ci.yml) selects only the major version, 22.
+- **Host** — Windows x64 (10.0.26300), Intel Core i5-13500H, 16 logical processors.
+- **Tools** — Node.js 22.13.1, pnpm 10.29.2, Turborepo 2.11.14, TypeScript 5.9.3, ESLint 9.39.5 and Vitest 3.2.7.
 
-**Planned controls.** For each edit, use the same machine, Git revisions, dependencies, test data, environment and concurrency limit across configurations. Record the OS, architecture, CPU, core count, exact runtime and initial cache state with each run. These details await the benchmark logs.
+Run `pnpm install --frozen-lockfile` followed by `pnpm run measure` in a fresh clone. The [runner](scripts/measure.mjs) uses a disposable Git workspace. For each edit it appends a unique one-line marker to the same target file in each configuration. It times the command from launch to exit, excluding setup, cleaning and cache preparation.
 
-## 3. Baseline vs Change
+## 3. Baseline vs change
 
-All [three scripts](package.json) invoke `turbo run build lint test`.
+Both policies run `pnpm exec turbo run build lint test`. The experiment compares the **combined policy** of package selection and cache reuse. It cannot separate their individual effects.
 
-| Script | Package selection | Turbo cache policy |
-| --- | --- | --- |
-| `ci:baseline` | Full workspace | Reads and writes disabled with `--cache=local:` |
-| `ci:warm` | Full workspace | Default (`local:rw,remote:rw`) |
-| `ci:change` | `--affected` plus prerequisite tasks | Default (`local:rw,remote:rw`) |
-
-The default permits reads and writes to both caches. Without a configured remote connection, Turbo uses only the local cache.
-
-Baseline versus change measures the **combined effect** of caching and selection. To isolate selection, compare `ci:warm` with `ci:change` from identical cache snapshots. To isolate caching, compare the two full-workspace scripts. These are proposed controls. The name `ci:warm` alone does not establish a warm cache.
-
-For a local comparison, keep remote caching disabled throughout. Record the Git base and head for each edit so that `--affected` compares the intended revisions.
+| Policy | Preparation and timed flags |
+| --- | --- |
+| Baseline | Clean outputs and caches. Run all 21 tasks with `--cache=local:` (no reads or writes). |
+| Change | Clean, warm the local cache on `main`, then apply the edit. Run `--affected --cache=local:rw` against `main` and `HEAD`, including prerequisite builds. |
 
 ## 4. Results
 
-**[Dry runs](docs/sources.md#checks-against-the-fixture).** A web edit scheduled upstream builds for config, types, utils and UI. Changing only the [discount rules](shared/discount-rules.json) scheduled no tasks under `--affected`, although the [API test](apps/api/tests/api.test.ts) checks the threshold. A task plan alone cannot establish a missed defect.
+**Timing.** Baseline and Change show the median and min–max in seconds for five runs per policy and edit. Savings equal the difference in medians, expressed in seconds and as a percentage of baseline.
 
-**Timing plan.** Time each command from launch to exit after setup. Use at least five independent runs per configuration and edit. Clear cache and build outputs before cold runs. Report median and min–max in seconds. Savings equal baseline median minus change median. Dashes mean pending.
+| Edit | Baseline (s) | Change (s) | Saved (s) | Reduction |
+| --- | ---: | ---: | ---: | ---: |
+| Web app | 48.058 (17.781–61.162) | 10.066 (3.436–11.585) | 37.992 | 79.1% |
+| Shared UI | 14.005 (13.375–14.191) | 7.042 (6.806–14.040) | 6.963 | 49.7% |
+| Shared types | 13.888 (13.296–17.570) | 12.333 (11.893–12.713) | 1.555 | 11.2% |
 
-| Edit | Baseline, s (median and range) | Change, s (median and range) | Saved, s |
-| --- | ---: | ---: | ---: |
-| Web app | — | — | — |
-| Shared UI | — | — | — |
-| Shared types | — | — | — |
+The [web edit](results/raw/leaf-web-change-change-run-3.log) reused 4 of 7 scheduled tasks, leaving only 3 to execute. UI reused 3 of 12 and types reused 1 of 19. [Baseline](results/raw/leaf-web-change-baseline-run-3.log) reused 0 of 21 throughout. The [timing data](results/ci-time-runs.json) record the starting revision `3a1c360`. The [analysis](docs/analysis-summary.md) links the medians and extremes to the [30 raw logs](results/raw/).
 
-**Seeded bugs.** Of the defects the baseline catches, count those that pass under the change on the same revision. Distinguish skipped tests from cached passes.
+### Seeded defects
 
-| Seeded defect | Baseline | Change | Escaped? |
+In a separate [six-case experiment](scenarios/seeded-bugs/scenarios.mjs), an escape means that full CI failed and change-based CI passed on the same defect. [Full results](results/seeded-bugs-runs.json) show **3 escapes out of 6**. Both policies caught every regression in the declared dependency graph.
+
+| Seeded defect | Baseline | Change | What happened under Change |
 | --- | --- | --- | --- |
-| Changed threshold in `shared/discount-rules.json` | — | — | — |
-| Undeclared `APP_TAX_RATE` | — | — | — |
+| Undeclared `APP_TAX_RATE` | Caught | Missed | Web reused a cached pass after the rate changed. |
+| Root discount rules | Caught | Missed | The JSON edit selected no packages. |
+| API CSV header | Caught | Missed | Admin read the contract without declaring its dependency on API. Its test never ran. |
+| Web checkout heading | Caught | Caught | The web test ran again. |
+| UI HTML escaping | Caught | Caught | The UI edit selected UI, web and admin. |
+| VIP tier validation | Caught | Caught | The types edit affected six packages. |
 
-For the tax-rate case, first verify that changing the value affects the uncached test. [Strict mode](docs/sources.md#checks-against-the-fixture) filtered the variable in the diagnostic.
+The tax test used loose environment mode in both policies so the task could read the rate. The cache was warm at 0.1 when the rate changed to 0.2. The other two escapes arose from test selection. Clearing the cache alone would still leave those tests out.
 
-## 5. Recommendation, Costs and When Not to Use
+## 5. Recommendation, costs and when not to use it
 
-<!-- Wave 3 checklist
-Use results/ci-time-runs.json for run counts, machine details and timings. Match the Node.js version in Section 2 and the release link in Section 7 to the measured runtime.
-Fill every seeded case from results/seeded-bugs-runs.json and reconcile both tables with docs/analysis-summary.md.
-Open this section with the measured median time change in seconds and percent relative to baseline for the named scenario, alongside escapes out of baseline-detected defects.
-Update the KAN-22 report entry in AI-LOG.md with confirmed tool use. Remove the Wave 1 banner and this comment before submission.
--->
+Use affected-only CI for pull requests after auditing dependencies. Keep full uncached checks on `main` and before releases. Re-run the three missed cases after these fixes to verify that each relevant test runs and rejects the defect.
 
-Run full checks on shared rule edits until `--affected` selects the API test. Declare files in `inputs` or `globalDependencies` and variables in `env` or `globalEnv`. Verify selection and cache invalidation.
+- Declare variables in `env` or `globalEnv` and keep strict mode enabled.
+- Track shared files through `inputs` or `globalDependencies`. Check package selection separately.
+- Declare the admin-to-API dependency or move the contract into a shared package.
 
-Tracking inputs takes time. Cached artifacts need storage, and untrusted writers can poison a shared cache. Prefer full checks for fast builds, frequent shared edits or runtime inputs the team cannot reliably track.
+These rules need maintenance. Artifacts consume storage, and untrusted writers can poison a shared cache. Prefer full checks for small, fast builds, frequent root edits or dependencies the team cannot reliably describe.
 
-## 6. Limits of the Measurement
+## 6. Limits of the measurement
 
-Results may vary with graph size, the mix of leaf and shared edits, and the share of warm runs. The local timing plan excludes GitHub runner startup, installation and remote cache transfers.
+Web ran first. Its first four baselines took 46.895–61.162 seconds, then the fifth took 17.781. Fixed run order and startup effects may inflate the apparent web benefit. We retained every run. Larger graphs, fewer warm caches, GitHub Actions startup and remote transfer latency could change the savings. Six deliberately chosen defects cannot estimate a production escape rate.
 
 ## 7. Sources
 
-Official sources accessed 14 December 2026. See [release dates and local checks](docs/sources.md).
+The team accessed these official references on 14 December 2026. [Source notes](docs/sources.md) document the version checks.
 
 - Turborepo [2.11.14 release](https://github.com/vercel/turborepo/releases/tag/v2.11.14), [CLI](https://github.com/vercel/turborepo/blob/v2.11.14/apps/docs/content/docs/reference/run.mdx), [configuration](https://github.com/vercel/turborepo/blob/v2.11.14/apps/docs/content/docs/reference/configuration.mdx), [environment modes](https://github.com/vercel/turborepo/blob/v2.11.14/apps/docs/content/docs/crafting-your-repository/using-environment-variables.mdx) and [caching](https://github.com/vercel/turborepo/blob/v2.11.14/apps/docs/content/docs/crafting-your-repository/caching.mdx).
 - [Node.js 22.13.1](https://nodejs.org/en/blog/release/v22.13.1), [pnpm 10.29.2](https://github.com/pnpm/pnpm/releases/tag/v10.29.2), [TypeScript 5.9.3](https://github.com/microsoft/TypeScript/releases/tag/v5.9.3), [ESLint 9.39.5](https://github.com/eslint/eslint/releases/tag/v9.39.5) and [Vitest 3.2.7](https://github.com/vitest-dev/vitest/releases/tag/v3.2.7).
