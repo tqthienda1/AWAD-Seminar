@@ -6,7 +6,8 @@
     "clean": "node scripts/clean.mjs",
     "ci:baseline": "turbo run build lint test --cache=local:",
     "ci:change": "turbo run build lint test --affected",
-    "ci:warm": "turbo run build lint test"
+    "ci:warm": "turbo run build lint test",
+    "measure": "node scripts/measure.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
