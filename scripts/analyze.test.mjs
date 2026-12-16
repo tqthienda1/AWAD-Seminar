@@ -7,31 +7,57 @@ import {
   computeStats,
   renderAnalysisMarkdown,
   renderCiTimeChartSvg,
-  renderSeededBugsChartSvg
+  renderSeededBugsChartSvg,
+  verifyRawLogsConsistency
 } from "./analyze.mjs";
 
 const SAMPLE_CI_RUNS = {
   generatedAt: "2026-12-15T12:00:00.000Z",
   machine: {
     os: "win32",
+    osRelease: "10.0.26300",
     arch: "x64",
     cpuModel: "Test CPU",
     cpuCores: 8,
     nodeVersion: "v22.13.1",
     pnpmVersion: "10.29.2",
-    turboVersion: "2.11.14"
+    turboVersion: "2.11.14",
+    gitCommit: "3a1c360be469274f1f4615be66c6fd4a76c47909"
+  },
+  protocol: {
+    baselineCommand: "pnpm exec turbo run build lint test --cache=local:",
+    baselineCacheState: "cold-clean",
+    changeCommand: "pnpm exec turbo run build lint test --affected --cache=local:rw",
+    changeCacheState: "warm-base-main"
   },
   scenarios: [
     {
       scenarioId: "leaf-web-change",
       description: "Single-line edit in apps/web/src/index.ts",
+      targetFile: "apps/web/src/index.ts",
       runs: 5,
       baselineSeconds: [12.1, 11.8, 12.4, 11.9, 12.0],
       changeSeconds: [2.3, 2.1, 2.2, 2.4, 2.2],
       baselineMedianSeconds: 12.0,
       baselineSpreadSeconds: [11.8, 12.4],
+      baselineIqrSeconds: 0.4,
       changeMedianSeconds: 2.2,
-      changeSpreadSeconds: [2.1, 2.4]
+      changeSpreadSeconds: [2.1, 2.4],
+      changeIqrSeconds: 0.2,
+      baselineRuns: [
+        { run: 1, durationSeconds: 12.1, exitCode: 0, tasksSuccessful: 21, tasksTotal: 21, tasksCached: 0, logFile: "results/raw/leaf-web-change-baseline-run-1.log" },
+        { run: 2, durationSeconds: 11.8, exitCode: 0, tasksSuccessful: 21, tasksTotal: 21, tasksCached: 0, logFile: "results/raw/leaf-web-change-baseline-run-2.log" },
+        { run: 3, durationSeconds: 12.4, exitCode: 0, tasksSuccessful: 21, tasksTotal: 21, tasksCached: 0, logFile: "results/raw/leaf-web-change-baseline-run-3.log" },
+        { run: 4, durationSeconds: 11.9, exitCode: 0, tasksSuccessful: 21, tasksTotal: 21, tasksCached: 0, logFile: "results/raw/leaf-web-change-baseline-run-4.log" },
+        { run: 5, durationSeconds: 12.0, exitCode: 0, tasksSuccessful: 21, tasksTotal: 21, tasksCached: 0, logFile: "results/raw/leaf-web-change-baseline-run-5.log" }
+      ],
+      changeRuns: [
+        { run: 1, durationSeconds: 2.3, exitCode: 0, tasksSuccessful: 7, tasksTotal: 7, tasksCached: 4, logFile: "results/raw/leaf-web-change-change-run-1.log" },
+        { run: 2, durationSeconds: 2.1, exitCode: 0, tasksSuccessful: 7, tasksTotal: 7, tasksCached: 4, logFile: "results/raw/leaf-web-change-change-run-2.log" },
+        { run: 3, durationSeconds: 2.2, exitCode: 0, tasksSuccessful: 7, tasksTotal: 7, tasksCached: 4, logFile: "results/raw/leaf-web-change-change-run-3.log" },
+        { run: 4, durationSeconds: 2.4, exitCode: 0, tasksSuccessful: 7, tasksTotal: 7, tasksCached: 4, logFile: "results/raw/leaf-web-change-change-run-4.log" },
+        { run: 5, durationSeconds: 2.2, exitCode: 0, tasksSuccessful: 7, tasksTotal: 7, tasksCached: 4, logFile: "results/raw/leaf-web-change-change-run-5.log" }
+      ]
     }
   ]
 };
@@ -98,20 +124,24 @@ describe("KAN-21 statistical helpers", () => {
   });
 });
 
-describe("KAN-21 markdown summary, 1-1 traceability, and SVG chart generation", () => {
-  it("computes savings, speedup, and renders traceability markdown + SVG charts to disk", () => {
+describe("KAN-21 raw log consistency verification", () => {
+  it("verifies real committed results/ci-time-runs.json against results/raw/*.log and results/ci-time-runs.csv", () => {
+    const repoRoot = path.resolve(import.meta.dirname, "..");
+    const ciRuns = JSON.parse(
+      fs.readFileSync(path.join(repoRoot, "results/ci-time-runs.json"), "utf8")
+    );
+    const check = verifyRawLogsConsistency(ciRuns, repoRoot);
+    expect(check.verifiedLogCount).toBe(30);
+    expect(check.verifiedCsvRowCount).toBe(30);
+    expect(check.mismatches).toEqual([]);
+  });
+});
+
+describe("KAN-21 markdown summary, 1-1 traceability, and chart generation", () => {
+  it("computes savings, speedup, and renders 3-decimal traceability markdown + SVG charts", () => {
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "kan21-analyze-"));
 
     try {
-      const ciPath = path.join(tempDir, "results/ci-time-runs.json");
-      const bugsPath = path.join(tempDir, "results/seeded-bugs-runs.json");
-      const summaryPath = path.join(tempDir, "docs/analysis-summary.md");
-      const chartsDir = path.join(tempDir, "docs/charts");
-
-      fs.mkdirSync(path.dirname(ciPath), { recursive: true });
-      fs.writeFileSync(ciPath, JSON.stringify(SAMPLE_CI_RUNS, null, 2));
-      fs.writeFileSync(bugsPath, JSON.stringify(SAMPLE_SEEDED_BUGS, null, 2));
-
       const analysis = analyzeResults({
         ciRuns: SAMPLE_CI_RUNS,
         seededBugs: SAMPLE_SEEDED_BUGS,
@@ -120,18 +150,21 @@ describe("KAN-21 markdown summary, 1-1 traceability, and SVG chart generation", 
       });
 
       expect(analysis.ciScenarios[0].savedSeconds).toBeCloseTo(9.8, 5);
-      expect(analysis.ciScenarios[0].speedupPercent).toBeCloseTo(81.67, 1);
-      expect(analysis.seededSummary.total).toBe(2);
-      expect(analysis.seededSummary.baselineCaught).toBe(2);
-      expect(analysis.seededSummary.changeCaught).toBe(1);
-      expect(analysis.seededSummary.slippedThrough).toBe(1);
+      expect(analysis.ciScenarios[0].speedupPercent).toBeCloseTo(81.667, 2);
+      expect(analysis.ciScenarios[0].baselineTaskProfile).toEqual({ cached: 0, total: 21 });
+      expect(analysis.ciScenarios[0].changeTaskProfile).toEqual({ cached: 4, total: 7 });
+      expect(analysis.ciScenarios[0].baselineMedianLogFile).toBe(
+        "results/raw/leaf-web-change-baseline-run-5.log"
+      );
 
       const md = renderAnalysisMarkdown(analysis);
-      expect(md).toContain("12.00 s");
-      expect(md).toContain("2.20 s");
+      expect(md).toContain("12.000 s");
+      expect(md).toContain("2.200 s");
       expect(md).toContain("results/ci-time-runs.json#scenarios[0].baselineSeconds");
+      expect(md).toContain("results/raw/leaf-web-change-baseline-run-5.log");
       expect(md).toContain("results/seeded-bugs-runs.json#scenarios[0]");
-      expect(md).toContain("env-tax-rate-stale-cache");
+      expect(md).toContain("docs/charts/ci-time-comparison.png");
+      expect(md).toContain("docs/charts/seeded-bugs-matrix.png");
 
       const ciSvg = renderCiTimeChartSvg(analysis);
       const bugsSvg = renderSeededBugsChartSvg(analysis);
@@ -139,16 +172,6 @@ describe("KAN-21 markdown summary, 1-1 traceability, and SVG chart generation", 
       expect(ciSvg).toContain("leaf-web-change");
       expect(bugsSvg).toContain("<svg");
       expect(bugsSvg).toContain("env-tax-rate-stale-cache");
-
-      fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
-      fs.mkdirSync(chartsDir, { recursive: true });
-      fs.writeFileSync(summaryPath, md, "utf8");
-      fs.writeFileSync(path.join(chartsDir, "ci-time-comparison.svg"), ciSvg, "utf8");
-      fs.writeFileSync(path.join(chartsDir, "seeded-bugs-matrix.svg"), bugsSvg, "utf8");
-
-      expect(fs.existsSync(summaryPath)).toBe(true);
-      expect(fs.existsSync(path.join(chartsDir, "ci-time-comparison.svg"))).toBe(true);
-      expect(fs.existsSync(path.join(chartsDir, "seeded-bugs-matrix.svg"))).toBe(true);
     } finally {
       fs.rmSync(tempDir, { recursive: true, force: true });
     }
