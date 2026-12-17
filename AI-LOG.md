@@ -35,6 +35,12 @@ Thịnh reported using **Google Antigravity CLI (`agy`) with the Gemini 4 model 
 | KAN-19 · Team log | OpenAI Codex / GPT-6 | Consolidated the contributors' accounts, checked the merged implementations and linked each correction to evidence. | [Initial log in PR #3](https://github.com/tqthienda1/AWAD-Seminar/pull/3) and the entries below |
 | KAN-22 · Report | OpenAI Codex / GPT-6 | Completed the English report, recalculated medians and ranges, compared the results with the slides and checked the printed page count. | [Initial draft in PR #4](https://github.com/tqthienda1/AWAD-Seminar/pull/4), [report](REPORT.md), [timings](results/ci-time-runs.json) and [seeded cases](results/seeded-bugs-runs.json) |
 
+## 17 December 2026 · Thiện
+
+| Task | Tool / Model | Contribution | Evidence |
+| --- | --- | --- | --- |
+| KAN-24 · Self-assessment & packaging | Antigravity / Gemini | Cross-checked deliverables and raw-log consistency, drafted `SELF_ASSESSMENT_REPORT.md`, and packaged the submission archive. | [Self-assessment](SELF_ASSESSMENT_REPORT.md) |
+
 ## Changed
 
 ### KAN-18 · Missing feature status in the AI draft
@@ -122,3 +128,4 @@ Long used Codex to compare [the measurement script](scripts/measure.mjs#L55-L83)
 | KAN-21 · Results analysis | Thịnh | Antigravity CLI / Gemini 4 | Confirmed |
 | KAN-22 · Report | Long | OpenAI Codex / GPT-6 | Confirmed |
 | KAN-23 · Slides and talk | Thịnh | Antigravity CLI / Gemini 4 | Confirmed |
+| KAN-24 · Self-assessment & packaging | Thiện | Antigravity / Gemini | Confirmed |

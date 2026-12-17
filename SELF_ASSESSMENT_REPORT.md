@@ -1,0 +1,30 @@
+# Self-assessment — Seminar E5
+
+Submitted by: 23127219 — Ngô Bảo Long
+Submitted by: 23127482 — Trần Quốc Thiện
+Submitted by: 23127484 — Nguyễn Đặng Đức Thịnh
+
+Total we claim: 95 / 100
+
+| Criterion | Max | We claim | Evidence |
+| --- | ---: | ---: | --- |
+| The question and the baseline | 15 | 14 | `REPORT.md §1–§3`, `README.md`, `slides.pdf` slide 1: one-line question names change (`--affected` + local cache), metric with unit (median wall-clock seconds), and cost (seeded bugs escaping). `docs/experiment-spec.md`, `turbo.json`, and `scripts/measure.mjs` fix the 7-package / 21-task fixture and clean-vs-warm protocol. Deducted 1 pt because Baseline vs Change compares the combined policy (`--affected` + cache) rather than isolating each factor, and scenario order was fixed (`leaf-web-change` ran first). |
+| The measurement re-runs | 30 | 28 | `README.md §2` (`pnpm install --frozen-lockfile` then `pnpm run measure`), `scripts/measure.mjs` (disposable Git workspace, `n = 5` independent runs per scenario, `pnpm run clean` before every baseline run), `results/ci-time-runs.json`, `results/ci-time-runs.csv`, 30 raw logs in `results/raw/`, and `results/seeded-bugs-runs.json`. `pnpm exec vitest run scripts/analyze.test.mjs` passes 4/4 tests with 0 mismatches across 30 logs and 30 CSV rows (`docs/analysis-summary.md`). Deducted 2 pts because measurements ran on one local Windows host with wide initial cold-run variance (`leaf-web-change` baseline `17.781–61.162 s`, IQR `24.300 s`), and Long's independent `scenarios/seeded-bugs/seeded-bugs.test.mjs` run hit the 240 s Vitest worker timeout on a second Windows host (`AI-LOG.md`, KAN-20). |
+| The report | 20 | 19 | `REPORT.md` (75 lines, ≤ 3 pages, public repo URL on line 1): states question and headline findings (`§1`), fixed setup and host/tool versions (`§2`), baseline vs change (`§3`), timing medians + min–max ranges (`79.1%`, `49.7%`, `11.2%`) and 6 seeded defects (`3/6` escaped, `3/3` controls caught) (`§4`), concrete recommendation, operational costs, and when not to use it (`§5`), measurement limits (`§6`), and official sources (`§7`). Every number traces 1-to-1 to `results/` via `docs/analysis-summary.md`. Deducted 1 pt because we recommended re-running the 3 escaped defects after applying mitigations (`REPORT.md §5`) rather than re-executing and committing post-mitigation re-run logs. |
+| The talk | 15 | 14 | `TALK.md` links the `6:38` recording (`https://youtu.be/qvLc-hX7fI4`, ≤ 8 min) and `slides.pdf` (8 English slides). All 3 members present: Thiện (`0:00–2:19`: question, 7-package workspace, experiment setup, and raw log `results/raw/leaf-web-change-change-run-3.log` showing `10.066 s`, `4/7` cached, exit code 0), Thịnh (`2:20–4:44`: timing chart with medians/min–max ranges, 6 seeded defects, and 3 failure mechanisms), and Long (`4:45–6:38`: limits, operational costs, when to keep full CI, and PR + `main`/release recommendation). Deducted 1 pt because the recording walks through a committed raw log rather than executing the 10–20 minute benchmark live. |
+| Sources and facts | 10 | 10 | `REPORT.md §7` and `docs/sources.md` (accessed 14 December 2026) verify every tool version against `pnpm-lock.yaml` and official release notes (`turbo@2.11.14`, `node@22.13.1`, `pnpm@10.29.2`, `typescript@5.9.3`, `eslint@9.39.5`, `vitest@3.2.7`), CLI flags (`--cache=local:`, `--affected`), config keys (`env`, `globalEnv`, `inputs`, `globalDependencies`), and stability classification (including experimental `futureFlags.affectedUsingTaskInputs`). |
+| `AI-LOG.md` | 10 | 10 | `AI-LOG.md` discloses tools/models for all 3 contributors across KAN-16 through KAN-24 with PR/commit links, 7 concrete `Changed` entries documenting real AI mistakes caught and fixed (missing stability labels, Node.js version wording, Windows timeout/missing Git base, `EBUSY` cleanup masking errors, wrong test runner command, quartile IQR bug, slide footer overlap), and 5 `Rejected` entries with rationale. |
+
+## What we did not manage
+
+- **Post-mitigation verification runs:** We proposed concrete fixes for all 3 escaped defects (`globalEnv`, `globalDependencies`, and explicit workspace dependency / shared contract in `REPORT.md §5`), but we did not commit a second benchmark pass proving those three defects fail after mitigation.
+- **Separating caching from `--affected`:** Our timing protocol compares full uncached CI against cached affected-only CI as a combined policy (`REPORT.md §3`), so it does not isolate how much time was saved by task selection alone versus local cache reuse alone.
+- **Multi-host / hosted-CI and randomized-order timing:** All 30 timing runs executed sequentially on one Windows machine (`leaf-web-change` first), leaving cold-startup variance in the first four web baselines (`46.895–61.162 s` vs `17.781 s`) and excluding GitHub Actions runner startup and remote cache transfer latency (`REPORT.md §6`).
+- **Integration test timeout on a second host:** While Thiện's measurement run captured all 6 seeded-bug outcomes in `results/seeded-bugs-runs.json`, Long's independent execution of `pnpm exec vitest run scenarios/seeded-bugs/seeded-bugs.test.mjs` exceeded its 240 s worker timeout (`AI-LOG.md`).
+- **Exact Gemini variant for early sessions:** Some early Antigravity review and scaffolding sessions were logged at the Gemini family level without recording the exact model variant (`AI-LOG.md`).
+
+## What we would do differently
+
+- **Warm up and randomize scenario order:** Run an untimed OS/filesystem warm-up pass and interleave or randomize scenario order so initial Windows startup/antivirus overhead does not concentrate on the first scenario (`leaf-web-change`).
+- **Add a third intermediate policy:** Measure `--affected` without cache alongside full uncached CI and cached `--affected` CI to decompose selection savings from cache savings.
+- **Commit post-mitigation seeded-bug runs:** Include a before-and-after matrix in `results/` verifying that adding `globalEnv`, `globalDependencies`, and the declared dependency turns all 3 false-green builds red.
