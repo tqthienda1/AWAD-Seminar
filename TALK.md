@@ -1,12 +1,14 @@
-# Seminar E5 · Nội dung từng slide
+# Seminar E5: Slide Summary
 
-| Slide | Nội dung |
-| --- | --- |
-| 1 · Research question | Đo mức giảm thời gian CI ở trung vị và số lỗi bị bỏ sót khi chuyển sang cache kết hợp chạy theo phần thay đổi. |
-| 2 · Workspace | Monorepo TypeScript có bảy package. Đồ thị phụ thuộc giải thích phạm vi ảnh hưởng. Chạy đầy đủ gồm 21 tác vụ build, lint và test. |
-| 3 · Experiment | So sánh baseline tắt cache với cách chạy theo thay đổi có cache đã nạp trên main. Minh họa bằng log của lượt thứ ba khi sửa web. |
-| 4 · Timing results | Biểu đồ trung vị và min–max của ba thay đổi. Thời gian ở trung vị giảm 79,1% với web, 49,7% với UI và 11,2% với types. |
-| 5 · Correctness results | Ma trận sáu lỗi cài có chủ đích. Baseline bắt cả sáu. CI theo thay đổi bỏ sót ba lỗi và bắt đủ ba lỗi đối chứng. |
-| 6 · Failure mechanisms | Một kết quả test cũ được lấy lại từ cache. Hai trường hợp còn lại bỏ qua test vì thiếu khai báo đầu vào hoặc phụ thuộc. |
-| 7 · Limits and costs | Giới hạn đo trên một máy Windows, độ dao động ở web, chi phí bảo trì cache và trường hợp nên giữ CI đầy đủ. |
-| 8 · Recommendation | Dùng affected CI và cache trên PR sau khi rà soát đầu vào. Giữ CI đầy đủ trên main và làm điều kiện trước khi phát hành. |
+- **Video** [Seminar E5 recording](https://youtu.be/qvLc-hX7fI4)
+- **Repository** [AWAD-Seminar on GitHub](https://github.com/tqthienda1/AWAD-Seminar)
+- **Slide deck** [slides.pdf](slides.pdf)
+
+1. **Research question** — Introduce the topic and ask how many seconds the new CI policy saves at the median and how many defects caught by full CI it misses.
+2. **Workspace** — The monorepo has seven packages and 21 CI tasks. The dependency graph shows why a UI edit affects both web and admin.
+3. **Experiment** — Compare full, uncached CI with affected-only CI using a local cache warmed on `main`. The [raw log for web run 3](results/raw/leaf-web-change-change-run-3.log) shows 10.066 seconds, exit code 0, and four of seven tasks served from cache.
+4. **Timing results** — The chart shows the median and min–max range. Median time fell by 79.1% for web, 49.7% for UI, and 11.2% for types. The web baseline ranged from 17.781 to 61.162 seconds.
+5. **Correctness results** — The baseline caught all six seeded defects. Affected-only CI missed three and caught all three controls.
+6. **Failure mechanisms** — CI reused a passing test after the tax rate changed, omitted the API when the root discount rules changed, and skipped the admin test when the API's CSV contract changed.
+7. **Limits and costs** — Discuss the limits of a benchmark on one Windows machine, the wide web baseline range, and the cost of tracking inputs, maintaining the cache, and diagnosing skipped tests.
+8. **Recommendation** — Use affected-only CI and caching on pull requests after reviewing inputs and dependencies. Run full CI on pull requests with untracked inputs, on `main`, and before releases.
